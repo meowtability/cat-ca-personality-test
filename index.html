@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="猫格测试：用12道轻松问题，发现你家小猫的16种猫格，并获得专属养猫与互动建议。" />
+  <title>喵格研究所｜你的小猫是哪种猫格？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-blur blur-one"></div>
+  <div class="background-blur blur-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="返回首页"><span class="brand-icon">🐾</span><span>喵格研究所</span></a>
+    <button class="ghost-btn" id="aboutBtn">测试说明</button>
+  </header>
+
+  <main class="page-shell">
+    <section class="screen active" id="welcomeScreen">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">CAT PERSONALITY TEST</span>
+          <h1>你的小猫，<br />是哪种<span>猫格</span>？</h1>
+          <p class="hero-text">观察它平时最真实的反应，回答12道趣味问题，发现专属猫格，并获得更适合它的养猫与互动建议。</p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="startBtn">开始测试 <span>→</span></button>
+            <div class="time-note">⏱ 约 2 分钟完成</div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-item"><strong>16</strong><span>种原创猫格</span></div>
+            <div class="feature-item"><strong>12</strong><span>道行为观察题</span></div>
+            <div class="feature-item"><strong>2</strong><span>类专属建议</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="cat-card cat-main"><div class="cat-emoji">🐱</div><span class="cat-label">等待匹配中...</span></div>
+          <div class="floating-chip chip-one">亲人 / 慢热</div><div class="floating-chip chip-two">现实 / 好奇</div>
+          <div class="floating-chip chip-three">理性 / 敏感</div><div class="floating-chip chip-four">规律 / 随性</div>
+          <span class="spark spark-one">✦</span><span class="spark spark-two">✦</span><span class="spark spark-three">✧</span>
+        </div>
+      </div>
+      <div class="mini-note">本测试用于趣味行为观察，不替代兽医或专业动物行为咨询。</div>
+    </section>
+
+    <section class="screen" id="quizScreen">
+      <div class="quiz-card">
+        <div class="quiz-topbar">
+          <button class="icon-btn" id="backBtn" aria-label="返回上一题">←</button>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span id="progressText">第 1 题 / 共 12 题</span><span id="progressPercent">8%</span></div>
+            <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+          </div>
+          <span class="question-icon">🐾</span>
+        </div>
+        <div class="question-area">
+          <span class="question-kicker" id="questionDimension">社交方式</span>
+          <h2 id="questionText">题目内容</h2>
+          <p class="question-helper">选择更像你家小猫平时表现的那一项，不用想太久。</p>
+          <div class="answers" id="answers"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <div class="result-card">
+        <div class="result-header"><span class="eyebrow">CATALITY REPORT</span><p class="share-slogan">🐾 每一只猫，都有属于自己的猫格。</p><h2>你的小猫属于——</h2></div>
+        <div class="result-hero">
+          <div class="result-cat" id="resultEmoji">🐱</div>
+          <div><div class="result-code" id="resultCode">ENFP</div><h3 id="resultName">社交冒险家</h3><p id="resultTagline"></p></div>
+        </div>
+
+        <div class="os-card"><span>猫咪内心 OS</span><blockquote id="resultOS"></blockquote></div>
+
+        <div class="result-grid">
+          <div class="result-panel"><h4>猫格画像</h4><p id="resultDescription"></p><div class="trait-tags" id="traitTags"></div></div>
+          <div class="result-panel"><h4>四维度倾向</h4><div class="dimension-bars" id="dimensionBars"></div></div>
+        </div>
+
+        <div class="guide-grid">
+          <section class="guide-panel care-panel"><div class="guide-title"><span>🏠</span><div><small>CARE GUIDE</small><h4>养猫建议</h4></div></div><ul id="careTips"></ul></section>
+          <section class="guide-panel play-panel"><div class="guide-title"><span>🎾</span><div><small>INTERACTION GUIDE</small><h4>互动建议</h4></div></div><ul id="interactionTips"></ul></section>
+        </div>
+
+        <div class="warning-panel"><div class="guide-title"><span>🚫</span><div><small>AVOID THESE</small><h4>最容易踩的坑</h4></div></div><div class="warning-tags" id="avoidTips"></div></div>
+
+        <section class="identity-card" aria-label="猫格身份卡">
+          <div class="identity-card-top"><span>🐈 猫格身份卡</span><small>CATALITY ID</small></div>
+          <div class="identity-main">
+            <div class="identity-emoji" id="identityEmoji">🐱</div>
+            <div><strong id="identityName">社交冒险家</strong><span id="identityCode">ENFP</span></div>
+          </div>
+          <div class="identity-traits" id="identityTraits"></div>
+          <p class="identity-quote" id="identityQuote"></p>
+          <div class="identity-footer">喵格研究所 · 测测你家小猫的猫格</div>
+        </section>
+
+        <div class="share-hint">长按或截图保存这份猫格报告，分享给朋友看看吧 🐾</div>
+
+        <div class="result-bottom">
+          <div class="advice-box"><span>💡</span><div><strong>今天就能做的小行动</strong><p id="resultAdvice"></p></div></div>
+          <div class="result-actions"><button class="share-btn" id="shareBtn">分享我的猫格</button><button class="primary-btn" id="restartBtn">再测一只猫</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="aboutDialog">
+    <button class="dialog-close" id="closeDialog" aria-label="关闭">×</button><span class="dialog-emoji">🐈</span>
+    <h3>关于猫格测试</h3>
+    <p>测试会从社交方式、探索偏好、反应方式和生活节奏四个维度观察猫咪，组合成16种趣味猫格。</p>
+    <p>请根据猫咪长期、稳定的表现作答。若猫咪突然出现食欲、排泄、行动或情绪异常，应优先咨询兽医。</p>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
